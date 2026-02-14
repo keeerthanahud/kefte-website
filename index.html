@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEFTE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    background-color: #D8CBB8;
+    font-family: 'Playfair Display', serif;
+    color: #0D1B2A;
+}
+
+/* Navigation */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 60px;
+}
+
+header h1 {
+    letter-spacing: 8px;
+    font-weight: 400;
+}
+
+nav a {
+    text-decoration: none;
+    color: #0D1B2A;
+    margin-left: 40px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* Hero Section */
+
+.hero {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.hero h2 {
+    font-size: 18px;
+    letter-spacing: 6px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.hero button {
+    background: #0D1B2A;
+    color: #D8CBB8;
+    border: none;
+    padding: 12px 40px;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.hero button:hover {
+    background: #1B263B;
+}
+
+/* Collection Section */
+
+.collection {
+    text-align: center;
+    padding: 100px 20px;
+    background: #F2EDE5;
+}
+
+.collection h3 {
+    letter-spacing: 5px;
+    font-weight: 400;
+    margin-bottom: 40px;
+}
+
+.product {
+    margin-bottom: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+@media(max-width:768px){
+    header {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>KAFTÉ</h1>
+    <nav>
+        <a href="#">HOME</a>
+        <a href="shop.html">SHOP</a>
+<a href="about.html">ABOUT</a>
+<a href="contact.html">CONTACT</a>
+
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>FIRST COLLECTION 2026</h2>
+    <button>ENTER STORE</button>
+</section>
+
+<section class="collection">
+    <h3>MINIMAL ESSENTIALS</h3>
+
+    <div class="product">
+        <p>Classic Beige Tee — ₹999</p>
+    </div>
+
+    <div class="product">
+        <p>Midnight Blue Tee — ₹999</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 KAFTÉ
+</footer>
+
+</body>
+</html>

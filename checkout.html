@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | KAFTÉ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Playfair Display', serif;
+    background:#F2EDE5;
+    color:#0D1B2A;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+h2{
+    margin-bottom:40px;
+    letter-spacing:4px;
+}
+
+.checkout-grid{
+    display:grid;
+    grid-template-columns:1fr 400px;
+    gap:60px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+input, textarea{
+    padding:12px;
+    border:1px solid #ccc;
+    font-family:inherit;
+}
+
+button{
+    padding:14px;
+    background:#0D1B2A;
+    color:white;
+    border:none;
+    cursor:pointer;
+    letter-spacing:2px;
+}
+
+.summary{
+    background:white;
+    padding:30px;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.total{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+@media(max-width:900px){
+    .checkout-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>CHECKOUT</h2>
+
+<div class="checkout-grid">
+
+<form id="checkout-form">
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <textarea placeholder="Shipping Address" rows="4" required></textarea>
+
+    <label style="font-size:14px;">
+        <input type="radio" name="payment" checked>
+        Google Pay (GPay)
+    </label>
+
+    <button type="submit">PLACE ORDER</button>
+</form>
+
+<div class="summary">
+    <h3>Order Summary</h3>
+    <div id="summary-items"></div>
+    <div class="summary-item">
+        <span>Delivery</span>
+        <span>Free</span>
+    </div>
+    <div class="total">
+        Total: ₹<span id="summary-total">0</span>
+    </div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("kafteCart")) || [];
+const summaryItems = document.getElementById("summary-items");
+const summaryTotal = document.getElementById("summary-total");
+
+let total = 0;
+
+if(cart.length === 0){
+    summaryItems.innerHTML = "Your cart is empty.";
+}else{
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        summaryItems.innerHTML += `
+            <div class="summary-item">
+                <span>${item.name} x ${item.quantity}</span>
+                <span>₹${itemTotal}</span>
+            </div>
+        `;
+    });
+}
+
+summaryTotal.innerText = total;
+
+document.getElementById("checkout-form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const orderID = "KF" + Math.floor(Math.random() * 100000);
+
+    const orderData = {
+        id: orderID,
+        items: cart,
+        total: total
+    };
+
+    localStorage.setItem("kafteLastOrder", JSON.stringify(orderData));
+    localStorage.removeItem("kafteCart");
+
+    window.location.href = "confirmation.html";
+});
+
+</script>
+
+</body>
+</html>
